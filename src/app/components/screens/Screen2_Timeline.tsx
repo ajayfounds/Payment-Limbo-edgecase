@@ -30,7 +30,9 @@ export function Screen2_Timeline({ onExplain, onNext }: ScreenProps) {
 
       <div className="flex-1">
         <div className="relative pl-4 space-y-8">
+          {/* Vertical Line */}
           <div className="absolute left-[22px] top-2 bottom-10 w-0.5 bg-slate-100 -z-10" />
+
           {steps.map((step, index) => (
             <div key={index} className="flex gap-4 relative">
               <div className={`
@@ -45,6 +47,7 @@ export function Screen2_Timeline({ onExplain, onNext }: ScreenProps) {
                   </div>
                 )}
               </div>
+              
               <div className={`${step.status === 'pending' ? 'opacity-40' : 'opacity-100'}`}>
                 <h3 className="text-sm font-medium text-slate-800">{step.title}</h3>
                 <p className="text-xs text-slate-500 mt-0.5">{step.time}</p>
@@ -61,12 +64,6 @@ export function Screen2_Timeline({ onExplain, onNext }: ScreenProps) {
         >
           <HelpCircle size={16} />
           What does this mean?
-        </button>
-        <button 
-          onClick={onNext}
-          className="w-full py-3 text-xs text-center text-slate-400"
-        >
-          Dev: Wait Longer
         </button>
       </div>
     </motion.div>

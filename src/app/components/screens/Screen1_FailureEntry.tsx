@@ -15,6 +15,7 @@ export function Screen1_FailureEntry({ onNext }: ScreenProps) {
       className="h-full flex flex-col items-center justify-center p-6 text-center bg-slate-50"
     >
       <div className="flex-1 flex flex-col items-center justify-center space-y-8">
+        {/* Soft, non-alarming visual */}
         <div className="relative">
           <motion.div 
             animate={{ scale: [1, 1.05, 1], opacity: [0.5, 0.8, 0.5] }}
@@ -36,17 +37,12 @@ export function Screen1_FailureEntry({ onNext }: ScreenProps) {
         </div>
       </div>
 
+      {/* Stable, supportive layout - no urgent CTAs */}
       <div className="w-full pb-8">
         <div className="flex items-center justify-center gap-2 text-xs text-slate-400">
           <ShieldCheck size={14} />
           <span>Secured by UPI</span>
         </div>
-        <button 
-          onClick={onNext}
-          className="mt-8 text-xs text-blue-400 font-medium opacity-50 hover:opacity-100 transition-opacity"
-        >
-          Dev: Simulate Update
-        </button>
       </div>
     </motion.div>
   );

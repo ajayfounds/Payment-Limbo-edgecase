@@ -45,8 +45,10 @@ export default function App() {
     { id: 'learning', label: '11. Learning / Reassurance' },
   ];
 
+  // Determine the "background" screen when an overlay is active
   const getBaseScreen = (): ScreenName => {
     if (currentScreen === 'explanation') return 'timeline';
+    // Status notification is technically an overlay but Screen10 implements its own full background mock
     return currentScreen;
   };
 
@@ -72,19 +74,24 @@ export default function App() {
     <Layout>
       <div className="relative h-full w-full overflow-hidden bg-slate-50 font-sans text-slate-900">
         <AnimatePresence mode="wait">
-          <div key={baseScreenId} className="h-full w-full">
+          {/* pb-12 reserves space for the collapsed navigation bar (3rem tall)
+              so screen content/buttons are never hidden behind it. */}
+          <div key={baseScreenId} className="h-full w-full overflow-y-auto pb-12">
             {renderBaseScreen(baseScreenId)}
           </div>
         </AnimatePresence>
 
+        {/* Overlays */}
         <AnimatePresence>
           {currentScreen === 'explanation' && (
             <Screen3_ExplanationSheet onClose={() => setCurrentScreen('timeline')} />
           )}
         </AnimatePresence>
 
-        <div className={`absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-200 p-4 transition-transform duration-300 z-[100] ${showMenu ? 'translate-y-0' : 'translate-y-[calc(100%-3rem)]'}`}>
-          <div className="flex justify-between items-center mb-4 cursor-pointer" onClick={() => setShowMenu(!showMenu)}>
+        {/* Navigation Control Panel */}
+        <div className={`absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-200 transition-transform duration-300 z-[100] ${showMenu ? 'translate-y-0' : 'translate-y-[calc(100%-3rem)]'}`}>
+          {/* Header bar acts as the collapsed peek (exactly 3rem tall) */}
+          <div className="flex h-12 items-center justify-between px-4 cursor-pointer" onClick={() => setShowMenu(!showMenu)}>
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               Current: {screens.find(s => s.id === currentScreen)?.label}
             </span>
@@ -92,8 +99,8 @@ export default function App() {
               <Menu size={16} />
             </button>
           </div>
-          
-          <div className="grid grid-cols-1 gap-1 max-h-64 overflow-y-auto pb-4">
+
+          <div className="grid grid-cols-1 gap-1 max-h-64 overflow-y-auto px-4 pb-4">
             {screens.map((s) => (
               <button
                 key={s.id}
@@ -102,8 +109,8 @@ export default function App() {
                   setShowMenu(false);
                 }}
                 className={`text-left px-3 py-2.5 rounded-lg text-sm transition-all ${
-                  currentScreen === s.id 
-                    ? 'bg-blue-600 text-white shadow-md' 
+                  currentScreen === s.id
+                    ? 'bg-blue-600 text-white shadow-md'
                     : 'hover:bg-slate-100 text-slate-600'
                 }`}
               >
